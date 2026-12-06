@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "package": "swift-ai-openai-compatible",
-  "version": "1.4.2",
-  "releaseID": "weekly-upstream-20261129",
+  "version": "1.4.3",
+  "releaseID": "weekly-upstream-20261206",
   "source": {
-    "commit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
-    "baseCommit": "7f1e3b6e828e63edba852168f3fbc7c2152de2ef",
+    "commit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+    "baseCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
     "workingTree": false,
-    "inputsSHA256": "7b87daacc31cbe46864627971576e9bbc663756ee41617776d89e8f269e36151"
+    "inputsSHA256": "88a3578f186faee06c0e0a35568011f2f5dc3dace80922669b8772a51934a37a"
   },
   "dependencies": [
     {
@@ -17,22 +17,22 @@
   ],
   "changes": [
     {
-      "id": "weekly-upstream-20261129",
-      "notes": "Refresh the native request identity. Published runtime bundle differences are limited to the version stamp and package metadata. Declarations and exact test snapshots are unchanged. Reviewed npm @ai-sdk/openai-compatible 3.0.94 to 3.0.96. Offline validation passed with 56 owning packages, 3839 reported owning tests, 1761 compatibility tests and 55 tooling tests. The source audit records matching-release changes and retained coverage gaps. Paid provider calls were skipped.",
-      "compatibility": "Source-compatible request identity refresh."
+      "id": "weekly-upstream-20261206",
+      "notes": "Expose cache-write counts and exclude cache reads and writes from uncached input usage. Upstream evidence reviewed against @ai-sdk/openai-compatible 3.0.100.",
+      "compatibility": "Correctness and wire metadata update within the existing public Swift API."
     }
   ],
   "canonicalDirectory": "Packages/swift-ai-openai-compatible",
   "upstream": [
     {
       "name": "@ai-sdk/openai-compatible",
-      "reviewedVersion": "3.0.96",
+      "reviewedVersion": "3.0.100",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.openAICompatible`, `OpenAICompatibleProvider`, `OpenAICompatibleTests.swift`; 2026-11-29 delta: Docs/Archive/WeeklyUpstreamAudit20261129.json",
+      "evidence": "`AIProviders.openAICompatible`, `OpenAICompatibleProvider`, `OpenAICompatibleTests.swift`; 2026-12-06 delta: Docs/Archive/WeeklyUpstreamAudit20261206.json",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-1DzzxcIIU5mWx4PDuvgfSh6tF0vRPNaYVrev9UgaCuvREl1VrlwgaQemqIT0jyfRAZKFycfpaEt9WRk9R2DSkg==",
-      "sourceRef": "npm:@ai-sdk/openai-compatible@3.0.96",
-      "testRef": "0411a13df36b20bf6c67c82c1056e99d0e48257b",
+      "archiveIntegrity": "sha512-cPZRe2sRVGM3l6Zhq3D71ye6dpv8EFR86gruEDisVWHPV+Y7BSRZtThXUQURCnqtPvT+qJhjd+cIiZ1Yu2pMlg==",
+      "sourceRef": "npm:@ai-sdk/openai-compatible@3.0.100",
+      "testRef": "768cd3ac4d4940cfe989a32d48dd3701d2ab835e",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
@@ -40,7 +40,7 @@
         "LanguageModelV4",
         "ProviderV4"
       ],
-      "contractReview": "2026-11-29 examined published source, wire and declaration changes against the exact release test files. See Docs/Archive/WeeklyUpstreamAudit20261129.json for translated cases, unchanged coverage and limits."
+      "contractReview": "Reviewed the published archive and the matching-release behavior delta. The referenced audit records current translations and retained historical coverage limits."
     }
   ],
   "note": "Independent port. Imported test refs and contract review gaps retain their original status; export is not new upstream parity proof.",
@@ -63,7 +63,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-openai-compatible/Porting/map.json",
-      "sha256": "37db70f732ec3ffcf9cac083e422c4071b72857dbeb9066bed4f1af56d992049"
+      "sha256": "f6210b533d6db666f0859f8a67176c23b6809a912054671397a952079f126ddf"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai-compatible/README.md",
@@ -71,7 +71,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-openai-compatible/Sources/SwiftAIOpenAICompatible/OpenAICompatibleChatCommon.swift",
-      "sha256": "11304f3e5703d65045bd5d0be3b8796ef42c23ac6373e473a6e097d86afe8b1e"
+      "sha256": "c6398115e42cb1484375180b6a742d7229f358885340462eb9374f2cb5d06511"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai-compatible/Sources/SwiftAIOpenAICompatible/OpenAICompatibleChatModel.swift",
@@ -95,7 +95,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-openai-compatible/Sources/SwiftAIOpenAICompatible/OpenAICompatibleProvider.swift",
-      "sha256": "7dbc5b84a3cc8e9352f3b24f9d15f18ab97a5d3092f2f533b97705a08b2e9114"
+      "sha256": "1537e5ff5c2a3fa31fb9e02d53f3f3d873c212e89ef6b0b0b225028ccf1a0312"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai-compatible/Sources/SwiftAIOpenAICompatible/OpenAICompatibleProviderOptions.swift",
@@ -104,6 +104,10 @@
     {
       "canonicalPath": "Packages/swift-ai-openai-compatible/Sources/SwiftAIOpenAICompatible/WireKeyMapping.swift",
       "sha256": "cc0e77f41e96354407f3f69c185272eb9371eb13b8b324eb430c8fba446f70b0"
+    },
+    {
+      "canonicalPath": "Packages/swift-ai-openai-compatible/Tests/SwiftAIOpenAICompatibleTests/CompatibleCacheWriteUpstreamTests.swift",
+      "sha256": "51700ab5e4362fdad9ef081e2505b9e8184f3995b220d90251ddaf9fd5deb9c8"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai-compatible/Tests/SwiftAIOpenAICompatibleTests/FixtureDownloadTransport.swift",

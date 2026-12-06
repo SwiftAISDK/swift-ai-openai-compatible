@@ -37,6 +37,7 @@
       "Sources/SwiftAIOpenAICompatible/WireKeyMapping.swift"
     ],
     "tests": [
+      "Tests/SwiftAIOpenAICompatibleTests/CompatibleCacheWriteUpstreamTests.swift",
       "Tests/SwiftAIOpenAICompatibleTests/FixtureDownloadTransport.swift",
       "Tests/SwiftAIOpenAICompatibleTests/OpenAICompatibleChatUpstreamParityTests.swift",
       "Tests/SwiftAIOpenAICompatibleTests/OpenAICompatibleWarningTests.swift",
