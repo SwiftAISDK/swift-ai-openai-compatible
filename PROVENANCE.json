@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "package": "swift-ai-openai-compatible",
-  "version": "1.4.3",
-  "releaseID": "weekly-upstream-20261206",
+  "version": "1.4.4",
+  "releaseID": "weekly-upstream-20261213",
   "source": {
-    "commit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
-    "baseCommit": "dc8154cc9d43964f83fbcb91c9378b3be992c0f9",
+    "commit": "3952c6803df060bf4bbf729b0908717f1228a11b",
+    "baseCommit": "3952c6803df060bf4bbf729b0908717f1228a11b",
     "workingTree": false,
-    "inputsSHA256": "88a3578f186faee06c0e0a35568011f2f5dc3dace80922669b8772a51934a37a"
+    "inputsSHA256": "f7b6b85f01b82b790b836c46ecfdfcb546ac740f0ac3cef007baba4143dfd606"
   },
   "dependencies": [
     {
@@ -17,22 +17,22 @@
   ],
   "changes": [
     {
-      "id": "weekly-upstream-20261206",
-      "notes": "Expose cache-write counts and exclude cache reads and writes from uncached input usage. Upstream evidence reviewed against @ai-sdk/openai-compatible 3.0.100.",
-      "compatibility": "Correctness and wire metadata update within the existing public Swift API."
+      "id": "weekly-upstream-20261213",
+      "notes": "Refresh the @ai-sdk/openai-compatible request identity to 3.0.105.",
+      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
     }
   ],
   "canonicalDirectory": "Packages/swift-ai-openai-compatible",
   "upstream": [
     {
       "name": "@ai-sdk/openai-compatible",
-      "reviewedVersion": "3.0.100",
+      "reviewedVersion": "3.0.105",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.openAICompatible`, `OpenAICompatibleProvider`, `OpenAICompatibleTests.swift`; 2026-12-06 delta: Docs/Archive/WeeklyUpstreamAudit20261206.json",
+      "evidence": "`AIProviders.openAICompatible`, `OpenAICompatibleProvider`, `OpenAICompatibleTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-cPZRe2sRVGM3l6Zhq3D71ye6dpv8EFR86gruEDisVWHPV+Y7BSRZtThXUQURCnqtPvT+qJhjd+cIiZ1Yu2pMlg==",
-      "sourceRef": "npm:@ai-sdk/openai-compatible@3.0.100",
-      "testRef": "768cd3ac4d4940cfe989a32d48dd3701d2ab835e",
+      "archiveIntegrity": "sha512-IXgd8ieolSI+eEssyhndNAGTUCJdrRNIi0kFXQ9+CvMDSs5YC/cruDnxpfS1Dj1EVEX42C2wNoY3mihEiFy1Kw==",
+      "sourceRef": "npm:@ai-sdk/openai-compatible@3.0.105",
+      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
@@ -40,7 +40,7 @@
         "LanguageModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Reviewed the published archive and the matching-release behavior delta. The referenced audit records current translations and retained historical coverage limits."
+      "contractReview": "Tree-shakeable Zod imports and type inference preserve the provider schemas and wire behavior. Refresh the @ai-sdk/openai-compatible request identity to 3.0.105."
     }
   ],
   "note": "Independent port. Imported test refs and contract review gaps retain their original status; export is not new upstream parity proof.",
@@ -95,7 +95,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-openai-compatible/Sources/SwiftAIOpenAICompatible/OpenAICompatibleProvider.swift",
-      "sha256": "1537e5ff5c2a3fa31fb9e02d53f3f3d873c212e89ef6b0b0b225028ccf1a0312"
+      "sha256": "e8e6bc2800406bea12a0132b1c8226bc2cf67cada802f1a770a6046482c971c7"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai-compatible/Sources/SwiftAIOpenAICompatible/OpenAICompatibleProviderOptions.swift",

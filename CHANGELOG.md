@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.3
+## 1.4.4
 
-- Expose cache-write counts and exclude cache reads and writes from uncached input usage. Upstream evidence reviewed against @ai-sdk/openai-compatible 3.0.100.
-  Compatibility: Correctness and wire metadata update within the existing public Swift API.
+- Refresh the @ai-sdk/openai-compatible request identity to 3.0.105.
+  Compatibility: The version in the provider User-Agent changes. The request body and public API are unchanged.
