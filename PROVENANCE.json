@@ -1,38 +1,38 @@
 {
   "schemaVersion": 1,
   "package": "swift-ai-openai-compatible",
-  "version": "1.4.4",
-  "releaseID": "weekly-upstream-20261213",
+  "version": "1.5.0",
+  "releaseID": "weekly-upstream-20261226",
   "source": {
-    "commit": "3952c6803df060bf4bbf729b0908717f1228a11b",
-    "baseCommit": "3952c6803df060bf4bbf729b0908717f1228a11b",
+    "commit": "de4bb67254b318779294899983b4e5a98763f260",
+    "baseCommit": "de4bb67254b318779294899983b4e5a98763f260",
     "workingTree": false,
-    "inputsSHA256": "f7b6b85f01b82b790b836c46ecfdfcb546ac740f0ac3cef007baba4143dfd606"
+    "inputsSHA256": "424cac97e85355c293be45c1bcdd3ef6a08b370de9a384694957c29e7a03ae53"
   },
   "dependencies": [
     {
       "package": "swift-ai-core",
-      "from": "1.6.0"
+      "from": "2.0.0"
     }
   ],
   "changes": [
     {
-      "id": "weekly-upstream-20261213",
-      "notes": "Refresh the @ai-sdk/openai-compatible request identity to 3.0.105.",
-      "compatibility": "The version in the provider User-Agent changes. The request body and public API are unchanged."
+      "id": "weekly-upstream-20261226",
+      "notes": "Preserve image output media types and support OpenAI SVG settings, Chat cache breakpoints, web search image results and model-specific streaming transcription hints.",
+      "compatibility": "Requires SwiftAI core 2.0.0 for per-image media types."
     }
   ],
   "canonicalDirectory": "Packages/swift-ai-openai-compatible",
   "upstream": [
     {
       "name": "@ai-sdk/openai-compatible",
-      "reviewedVersion": "3.0.105",
+      "reviewedVersion": "3.0.112",
       "ledgerKind": "provider",
-      "evidence": "`AIProviders.openAICompatible`, `OpenAICompatibleProvider`, `OpenAICompatibleTests.swift`; 2026-12-13 delta: Docs/Archive/WeeklyUpstreamAudit20261213.json",
+      "evidence": "Packages/swift-ai-openai-compatible/Porting/map.json and the package test suite. Matching-release comparison for 3.0.105 to 3.0.112.",
       "reviewStatus": "imported-reviewed-with-gaps",
-      "archiveIntegrity": "sha512-IXgd8ieolSI+eEssyhndNAGTUCJdrRNIi0kFXQ9+CvMDSs5YC/cruDnxpfS1Dj1EVEX42C2wNoY3mihEiFy1Kw==",
-      "sourceRef": "npm:@ai-sdk/openai-compatible@3.0.105",
-      "testRef": "2c6308e770ace7cbce9d83e953e123571b5119ba",
+      "archiveIntegrity": "sha512-w64DK7qDJYzKd0blOmN3kYW1V0nN39yULNsyC2Cn7FAx4lMlIAZoP27QaME441hQbEP3m6RGPsrWJ4OepGWU1Q==",
+      "sourceRef": "npm:@ai-sdk/openai-compatible@3.0.112",
+      "testRef": "a57710c493348f2f5f67140938910ea2d23fbfee",
       "testRefRelationship": "matching-release",
       "contractFamilies": [
         "EmbeddingModelV4",
@@ -40,7 +40,7 @@
         "LanguageModelV4",
         "ProviderV4"
       ],
-      "contractReview": "Tree-shakeable Zod imports and type inference preserve the provider schemas and wire behavior. Refresh the @ai-sdk/openai-compatible request identity to 3.0.105."
+      "contractReview": "The new TypeScript provider-name generics have no Swift equivalent. Preserve the existing provider namespace and update request identity."
     }
   ],
   "note": "Independent port. Imported test refs and contract review gaps retain their original status; export is not new upstream parity proof.",
@@ -71,11 +71,11 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-openai-compatible/Sources/SwiftAIOpenAICompatible/OpenAICompatibleChatCommon.swift",
-      "sha256": "c6398115e42cb1484375180b6a742d7229f358885340462eb9374f2cb5d06511"
+      "sha256": "2053dd3c1377b3079ec027c69a4f8188463cb313e7b85d75257a6dd4afa49c27"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai-compatible/Sources/SwiftAIOpenAICompatible/OpenAICompatibleChatModel.swift",
-      "sha256": "271b6a63fc69be055c7e32c297648718e4dd9a99151a36baf731b0760303af04"
+      "sha256": "334dcd2e27f297df5fecacbb379e89b02d51ecf7510ceb9a60948ac5daa6657e"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai-compatible/Sources/SwiftAIOpenAICompatible/OpenAICompatibleCompletionModel.swift",
@@ -83,11 +83,11 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-openai-compatible/Sources/SwiftAIOpenAICompatible/OpenAICompatibleConfiguration.swift",
-      "sha256": "153e20c0fb3a74367a520c6077ad617d3c5f3db6aef4e9865f9907b0bab845b6"
+      "sha256": "6c120f5855bc3facf7bedb3722eb33113311ebf27316675e51c5907d1197c344"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai-compatible/Sources/SwiftAIOpenAICompatible/OpenAICompatibleMediaModels.swift",
-      "sha256": "232116bf229b1090cfbcdd3c0f7abbbdaf15ef578249f9725d31cea29e7f5949"
+      "sha256": "e2862b432cb93ec01d5b6c1e37866b29d0e3cdecc767bfe14516c9d8695a5a2d"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai-compatible/Sources/SwiftAIOpenAICompatible/OpenAICompatibleMetadata.swift",
@@ -95,7 +95,7 @@
     },
     {
       "canonicalPath": "Packages/swift-ai-openai-compatible/Sources/SwiftAIOpenAICompatible/OpenAICompatibleProvider.swift",
-      "sha256": "e8e6bc2800406bea12a0132b1c8226bc2cf67cada802f1a770a6046482c971c7"
+      "sha256": "3b9273c57ad1bef9f795ffede96f457c9d5d598d5bccc825a1fc6b23e18060c5"
     },
     {
       "canonicalPath": "Packages/swift-ai-openai-compatible/Sources/SwiftAIOpenAICompatible/OpenAICompatibleProviderOptions.swift",
